@@ -3,60 +3,85 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contact us | BKMovies</title>
-    <link rel="icon" href="./asset/logo/BKM_LOGO-removebg-preview(1).png" />
+    <title>Contact · BKMovies</title>
+    <meta name="theme-color" content="#09090f" />
+    <link rel="icon" href="./asset/logo/BKM_LOGO2-removebg-preview.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="index.css" />
     <link rel="stylesheet" href="contactus.css" />
   </head>
-  <body class="contact-page">
-    <header>
-      <a href="index.html" class="logo"><img src="./asset/logo/BKM_LOGO-removebg-preview(1).png" alt="BKMovies home" width="200" height="80" /></a>
-      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+  <body>
+    <header class="site-header">
+      <a href="index.html" class="brand" aria-label="BKMovies home">
+        <img src="./asset/logo/BKM_LOGO2-removebg-preview.png" alt="" width="36" height="36" />
+        <span><b>BK</b>Movies</span>
+      </a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="nav">
-        <a href="index.html">Home</a>
-        <a href="contactus.html">Contact us</a>
-        <form action="index.html" role="search">
-          <input type="search" name="q" placeholder="Search movies…" class="search" aria-label="Search movies" />
+        <a href="index.html">Discover</a>
+        <a href="index.html?list=mylist">My List <span class="watchlist-count" hidden>0</span></a>
+        <a href="contactus.html" class="active">Contact</a>
+        <form action="index.html" class="search" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" name="q" placeholder="Search movies" aria-label="Search movies" autocomplete="off" />
+          <kbd>/</kbd>
         </form>
       </nav>
     </header>
 
-    <div class="container">
-      <div class="content">
-        <div class="left-side">
-          <div class="details">
-            <div class="topic">About</div>
-            <div class="text-one">BKMovies helps you discover</div>
-            <div class="text-two">trending films and what to watch next.</div>
-          </div>
-          <div class="details">
-            <div class="topic">Data</div>
-            <div class="text-one">Powered by</div>
-            <div class="text-two"><a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a></div>
-          </div>
-        </div>
-        <div class="right-side">
-          <div class="topic-text">Send us a message</div>
-          <p>Questions, suggestions or a movie we should feature? Let us know.</p>
-          <!-- data-netlify makes Netlify collect submissions automatically (see Forms in the Netlify dashboard). -->
-          <form name="contact" method="POST" action="contactus.html?sent=1" data-netlify="true" netlify-honeypot="bot-field">
-            <input type="hidden" name="form-name" value="contact" />
-            <p hidden><label>Don't fill this in: <input name="bot-field" /></label></p>
-            <div class="input-box"><input type="text" name="name" placeholder="Your name" required /></div>
-            <div class="input-box"><input type="email" name="email" placeholder="Your email" required /></div>
-            <div class="input-box message-box"><textarea name="message" placeholder="Your message" required></textarea></div>
-            <div class="button"><input type="submit" value="Send now" /></div>
-          </form>
-          <p class="sent-note" hidden>Thanks! Your message has been sent.</p>
+    <main class="page contact">
+      <div class="contact-intro">
+        <p class="hero-kicker">Get in touch</p>
+        <h1>We'd love to hear from you.</h1>
+        <p class="muted">Questions, suggestions, a bug you spotted, or a movie we should feature? Send us a message and we'll get back to you.</p>
+        <ul class="contact-points">
+          <li><span>🎬</span><div><strong>Discover</strong><p class="muted">Trending, top-rated and upcoming movies, updated daily.</p></div></li>
+          <li><span>📺</span><div><strong>Where to watch</strong><p class="muted">Streaming, rent and buy options for your country.</p></div></li>
+          <li><span>♥</span><div><strong>My List</strong><p class="muted">Save movies to watch later, right in your browser.</p></div></li>
+        </ul>
+      </div>
+
+      <div class="contact-card">
+        <!-- data-netlify makes Netlify collect submissions automatically (see Forms in the Netlify dashboard). -->
+        <form name="contact" method="POST" action="contactus.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">
+          <input type="hidden" name="form-name" value="contact" />
+          <p hidden><label>Don't fill this in: <input name="bot-field" /></label></p>
+          <label class="field"><span>Name</span><input type="text" name="name" placeholder="Your name" required /></label>
+          <label class="field"><span>Email</span><input type="email" name="email" placeholder="you@example.com" required /></label>
+          <label class="field"><span>Topic</span>
+            <select name="topic">
+              <option>General question</option>
+              <option>Movie suggestion</option>
+              <option>Report a problem</option>
+            </select>
+          </label>
+          <label class="field"><span>Message</span><textarea name="message" rows="5" placeholder="What's on your mind?" required></textarea></label>
+          <button class="btn btn-primary" type="submit">Send message</button>
+        </form>
+        <div class="sent" id="sent" hidden>
+          <div class="sent-icon">✓</div>
+          <h2>Message sent</h2>
+          <p class="muted">Thanks for reaching out. We'll reply soon.</p>
+          <a class="btn btn-ghost" href="index.html">Back to movies</a>
         </div>
       </div>
-    </div>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <a href="index.html" class="brand small"><img src="./asset/logo/BKM_LOGO2-removebg-preview.png" alt="" width="24" height="24" /><span><b>BK</b>Movies</span></a>
+        <p class="muted">Movies at its best.</p>
+      </div>
+      <p class="muted">Movie data and images from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>.</p>
+    </footer>
 
     <script src="config.js"></script>
     <script>
       if (new URLSearchParams(location.search).has("sent")) {
-        document.querySelector(".sent-note").hidden = false;
-        document.querySelector(".right-side form").hidden = true;
+        document.getElementById("sent").hidden = false;
+        document.getElementById("contact-form").hidden = true;
       }
     </script>
   </body>

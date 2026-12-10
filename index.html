@@ -3,37 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BKMovies</title>
-    <link rel="icon" href="./asset/logo/BKM_LOGO-removebg-preview(1).png">
+    <title>BKMovies · Movies at its best</title>
+    <meta name="description" content="Discover trending, popular and top-rated movies, watch trailers and find where to stream them.">
+    <meta name="theme-color" content="#09090f">
+    <link rel="icon" href="./asset/logo/BKM_LOGO2-removebg-preview.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <header>
-        <a href="index.html" class="logo"><img src="./asset/logo/BKM_LOGO-removebg-preview(1).png" alt="BKMovies home" width="200" height="80"></a>
-        <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <header class="site-header">
+        <a href="index.html" class="brand" aria-label="BKMovies home">
+            <img src="./asset/logo/BKM_LOGO2-removebg-preview.png" alt="" width="36" height="36">
+            <span><b>BK</b>Movies</span>
+        </a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
         <nav class="nav">
-            <a href="index.html">Home</a>
-            <div class="dropdown">
-                <button class="dropbtn" type="button">Genre ▾</button>
-                <div class="dropdown-content"></div>
-            </div>
-            <a href="contactus.html">Contact us</a>
-            <form action="index.html" id="form" role="search">
-                <input type="search" name="q" placeholder="Search movies…" id="search" class="search" aria-label="Search movies">
+            <a href="index.html" class="active">Discover</a>
+            <a href="index.html?list=mylist">My List <span class="watchlist-count" hidden>0</span></a>
+            <a href="contactus.html">Contact</a>
+            <form action="index.html" id="form" class="search" role="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" name="q" placeholder="Search movies" id="search" aria-label="Search movies" autocomplete="off">
+                <kbd>/</kbd>
             </form>
         </nav>
     </header>
 
-    <div id="tags"></div>
+    <section class="hero" id="hero" hidden>
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-kicker">🔥 Trending this week</p>
+            <h1 class="hero-title" id="hero-title"></h1>
+            <div class="hero-meta" id="hero-meta"></div>
+            <p class="hero-overview" id="hero-overview"></p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" id="hero-more" href="#">▶ More info</a>
+                <button class="btn btn-ghost" id="hero-save" type="button">♡ My List</button>
+            </div>
+        </div>
+        <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Featured movies"></div>
+    </section>
 
-    <h2 id="view-title" class="view-title">Trending today</h2>
-    <main id="main"></main>
-    <p id="status" class="status" aria-live="polite"></p>
-    <div class="load-more-wrap">
-        <button id="load-more" class="load-more" type="button" hidden>Load more</button>
+    <div class="page">
+        <div class="toolbar">
+            <div class="tabs" id="tabs" role="tablist" aria-label="Categories"></div>
+            <label class="sort" id="sort-wrap" hidden>
+                <span>Sort by</span>
+                <select id="sort">
+                    <option value="popularity.desc">Most popular</option>
+                    <option value="vote_average.desc">Highest rated</option>
+                    <option value="primary_release_date.desc">Newest</option>
+                    <option value="revenue.desc">Box office</option>
+                </select>
+            </label>
+        </div>
+        <div class="chips" id="tags" aria-label="Genres"></div>
+
+        <div class="section-head">
+            <h2 id="view-title">Trending today</h2>
+            <span id="result-count" class="muted"></span>
+        </div>
+        <main id="main" class="grid"></main>
+        <p id="status" class="status" aria-live="polite"></p>
+        <nav class="pagination" id="pagination" aria-label="Pages"></nav>
     </div>
 
-    <footer class="site-footer">Movie data from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>.</footer>
+    <footer class="site-footer">
+        <div>
+            <a href="index.html" class="brand small"><img src="./asset/logo/BKM_LOGO2-removebg-preview.png" alt="" width="24" height="24"><span><b>BK</b>Movies</span></a>
+            <p class="muted">Movies at its best.</p>
+        </div>
+        <p class="muted">Movie data and images from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. This site is not endorsed by TMDB.</p>
+    </footer>
 
     <script src="config.js"></script>
     <script src="index.js"></script>
