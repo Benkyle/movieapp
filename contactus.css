@@ -1,21 +1,16 @@
 /* Google Font CDN Link */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
-*{
+.container *{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   font-family: "Poppins" , sans-serif;
 }
-body{
-  min-height: 100vh;
-  width: 100%;
-  background: #c8e8e9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 .container{
+  color: #222;
+  max-width: 1000px;
   width: 85%;
+  margin: 3rem auto;
   background: #fff;
   border-radius: 6px;
   padding: 20px 60px 30px 40px;
@@ -96,11 +91,23 @@ body{
 .right-side .input-box textarea{
   padding-top: 6px;
 }
+.content .right-side p{
+  color: #555;
+  margin: 6px 0;
+}
+.right-side .sent-note{
+  font-size: 18px;
+  color: #3e2093;
+  margin-top: 20px;
+}
+.content .left-side a{
+  color: #3e2093;
+}
 .right-side .button{
   display: inline-block;
   margin-top: 12px;
 }
-.right-side .button input[type="button"]{
+.right-side .button input[type="submit"]{
   color: #fff;
   font-size: 18px;
   outline: none;
@@ -111,7 +118,7 @@ body{
   cursor: pointer;
   transition: all 0.3s ease;
 }
-.button input[type="button"]:hover{
+.button input[type="submit"]:hover{
   background: #5029bc;
 }
 

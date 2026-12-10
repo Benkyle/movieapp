@@ -3,14 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Movie Details</title>
-    <link rel="stylesheet" href="/index.css" />
+    <title>Movie Details | BKMovies</title>
+    <link rel="icon" href="./asset/logo/BKM_LOGO-removebg-preview(1).png" />
+    <link rel="stylesheet" href="index.css" />
   </head>
-  <body>
-    <h1>
-       <a href="/index.html">Back Home</a>
-    </h1>
-    <div class="detail" id="detail"></div>
-    <script src="/moviedetails.js"></script>
+  <body class="details-page">
+    <header>
+      <a href="index.html" class="logo"><img src="./asset/logo/BKM_LOGO-removebg-preview(1).png" alt="BKMovies home" width="200" height="80" /></a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="contactus.html">Contact us</a>
+        <form action="index.html" role="search">
+          <input type="search" name="q" placeholder="Search movies…" class="search" aria-label="Search movies" />
+        </form>
+      </nav>
+    </header>
+
+    <div class="detail" id="detail"><p class="status">Loading…</p></div>
+
+    <footer class="site-footer">Movie data from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>.</footer>
+
+    <script src="config.js"></script>
+    <script src="moviedetails.js"></script>
   </body>
 </html>

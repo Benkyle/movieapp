@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact us | BKMovies</title>
+    <link rel="icon" href="./asset/logo/BKM_LOGO-removebg-preview(1).png" />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="contactus.css" />
+  </head>
+  <body class="contact-page">
+    <header>
+      <a href="index.html" class="logo"><img src="./asset/logo/BKM_LOGO-removebg-preview(1).png" alt="BKMovies home" width="200" height="80" /></a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="contactus.html">Contact us</a>
+        <form action="index.html" role="search">
+          <input type="search" name="q" placeholder="Search movies…" class="search" aria-label="Search movies" />
+        </form>
+      </nav>
+    </header>
+
+    <div class="container">
+      <div class="content">
+        <div class="left-side">
+          <div class="details">
+            <div class="topic">About</div>
+            <div class="text-one">BKMovies helps you discover</div>
+            <div class="text-two">trending films and what to watch next.</div>
+          </div>
+          <div class="details">
+            <div class="topic">Data</div>
+            <div class="text-one">Powered by</div>
+            <div class="text-two"><a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a></div>
+          </div>
+        </div>
+        <div class="right-side">
+          <div class="topic-text">Send us a message</div>
+          <p>Questions, suggestions or a movie we should feature? Let us know.</p>
+          <!-- data-netlify makes Netlify collect submissions automatically (see Forms in the Netlify dashboard). -->
+          <form name="contact" method="POST" action="contactus.html?sent=1" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contact" />
+            <p hidden><label>Don't fill this in: <input name="bot-field" /></label></p>
+            <div class="input-box"><input type="text" name="name" placeholder="Your name" required /></div>
+            <div class="input-box"><input type="email" name="email" placeholder="Your email" required /></div>
+            <div class="input-box message-box"><textarea name="message" placeholder="Your message" required></textarea></div>
+            <div class="button"><input type="submit" value="Send now" /></div>
+          </form>
+          <p class="sent-note" hidden>Thanks! Your message has been sent.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+      if (new URLSearchParams(location.search).has("sent")) {
+        document.querySelector(".sent-note").hidden = false;
+        document.querySelector(".right-side form").hidden = true;
+      }
+    </script>
+  </body>
+</html>
