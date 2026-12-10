@@ -1,0 +1,17 @@
+{
+  "name": "BKMovies",
+  "short_name": "BKMovies",
+  "description": "Discover trending, popular and top-rated movies, watch trailers and find where to stream them.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09090f",
+  "theme_color": "#09090f",
+  "orientation": "any",
+  "categories": ["entertainment"],
+  "icons": [
+    { "src": "asset/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "asset/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "asset/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

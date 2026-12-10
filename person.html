@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Person · BKMovies</title>
+    <meta name="theme-color" content="#09090f" />
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="asset/icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta property="og:site_name" content="BKMovies">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BKMovies">
+    <meta property="og:description" content="Biography and filmography.">
+    <meta property="og:image" content="https://bkmoviesrating.netlify.app/asset/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="./asset/logo/BKM_LOGO2-removebg-preview.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body class="person-page">
+    <header class="site-header">
+      <a href="index.html" class="brand" aria-label="BKMovies home">
+        <img src="./asset/logo/BKM_LOGO2-removebg-preview.png" alt="" width="36" height="36" />
+        <span><b>BK</b>Movies</span>
+      </a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav">
+        <a href="index.html">Discover</a>
+        <a href="index.html?list=mylist">My List <span class="watchlist-count" hidden>0</span></a>
+        <a href="contactus.html">Contact</a>
+        <form action="index.html" class="search" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" name="q" placeholder="Search movies" aria-label="Search movies" autocomplete="off" />
+          <kbd>/</kbd>
+        </form>
+      </nav>
+    </header>
+
+    <div id="person"><p class="status pad-top">Loading…</p></div>
+
+    <footer class="site-footer">
+      <div>
+        <a href="index.html" class="brand small"><img src="./asset/logo/BKM_LOGO2-removebg-preview.png" alt="" width="24" height="24" /><span><b>BK</b>Movies</span></a>
+        <p class="muted">Movies at its best.</p>
+      </div>
+      <p class="muted">Movie data and images from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. Streaming availability by <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>.</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="person.js"></script>
+  </body>
+</html>

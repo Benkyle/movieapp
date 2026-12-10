@@ -26,6 +26,10 @@ function button(label, className, onClick) {
 
 // Saves an image through a blob so the browser downloads it instead of opening it.
 async function downloadImage(path, filename, btn) {
+  if (IN_APP) {
+    window.BKMApp.download(IMG_BASE + "original" + path, filename); // the app shows its own message
+    return;
+  }
   const original = btn?.textContent;
   try {
     if (btn) btn.textContent = "Downloading…";
@@ -96,7 +100,9 @@ async function load() {
   } catch (err) {
     console.error(err);
     detailEl.innerHTML = "";
-    detailEl.appendChild(el("p", "status pad-top", "Couldn't load this movie. It may not exist, or the connection failed."));
+    const wrap = el("div", "pad-top");
+    wrap.appendChild(errorBox(`Couldn't load this movie. ${err.message || ""}`, load));
+    detailEl.appendChild(wrap);
     return;
   }
 
@@ -188,16 +194,7 @@ function buildHero(m) {
   }
 
   actions.appendChild(
-    button("Share", "btn btn-icon", async () => {
-      const data = { title: m.title, text: `${m.title} on BKMovies`, url: location.href };
-      try {
-        if (navigator.share) await navigator.share(data);
-        else {
-          await navigator.clipboard.writeText(location.href);
-          toast("Link copied to clipboard");
-        }
-      } catch {}
-    })
+    button("Share", "btn btn-icon", () => shareLink(`${m.title} on BKMovies`))
   );
   info.appendChild(actions);
 
@@ -305,7 +302,8 @@ function buildCast(m) {
   const sec = section("Top cast");
   const row = el("div", "rail");
   cast.forEach((p) => {
-    const card = el("div", "person");
+    const card = el("a", "person");
+    card.href = `person.html?id=${p.id}`;
     const img = el("img");
     img.src = imageUrl(p.profile_path, "w185");
     img.alt = "";

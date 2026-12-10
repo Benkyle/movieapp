@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact · BKMovies</title>
     <meta name="theme-color" content="#09090f" />
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="asset/icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta property="og:site_name" content="BKMovies">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact · BKMovies">
+    <meta property="og:description" content="Get in touch with BKMovies.">
+    <meta property="og:image" content="https://bkmoviesrating.netlify.app/asset/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="./asset/logo/BKM_LOGO2-removebg-preview.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -79,10 +89,35 @@
 
     <script src="config.js"></script>
     <script>
-      if (new URLSearchParams(location.search).has("sent")) {
+      const formEl = document.getElementById("contact-form");
+      const showSent = () => {
         document.getElementById("sent").hidden = false;
-        document.getElementById("contact-form").hidden = true;
-      }
+        formEl.hidden = true;
+      };
+      if (new URLSearchParams(location.search).has("sent")) showSent();
+
+      // Send in the background (works on the website and inside the Android app).
+      formEl.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = formEl.querySelector("button[type=submit]");
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+        const target = location.hostname.endsWith("netlify.app") ? "/" : PUBLIC_URL;
+        try {
+          await fetch(target, {
+            method: "POST",
+            mode: target === "/" ? "same-origin" : "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(new FormData(formEl)).toString(),
+          });
+          showSent();
+        } catch {
+          toast("Couldn't send your message. Check your connection and try again.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Send message";
+        }
+      });
     </script>
   </body>
 </html>

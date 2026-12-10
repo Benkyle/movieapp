@@ -1,0 +1,15 @@
+[build]
+  publish = "."
+
+[[edge_functions]]
+  path = "/moviedetails*"
+  function = "og"
+
+[[edge_functions]]
+  path = "/person*"
+  function = "og"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

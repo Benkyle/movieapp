@@ -7,18 +7,74 @@ const TMDB_TOKEN =
 const API_BASE = "https://api.themoviedb.org/3";
 const IMG_BASE = "https://image.tmdb.org/t/p/";
 const NO_POSTER = "./asset/images/no-poster.svg";
+// Public address of the website. Used for share links (also from the Android app).
+const PUBLIC_URL = "https://bkmoviesrating.netlify.app/";
+// The Android app injects window.BKMApp (see android/ project).
+const IN_APP = typeof window.BKMApp !== "undefined";
 
-async function tmdb(path, params = {}) {
+const REQUEST_TIMEOUT = 12000;
+const cache = new Map(); // in-memory cache so going Back is instant
+
+async function tmdb(path, params = {}, { signal } = {}) {
   const url = new URL(API_BASE + path);
   url.searchParams.set("language", "en-US");
   Object.entries(params).forEach(([k, v]) => {
     if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, v);
   });
-  const res = await fetch(url, {
-    headers: { accept: "application/json", Authorization: `Bearer ${TMDB_TOKEN}` },
-  });
-  if (!res.ok) throw new Error(`TMDB request failed (${res.status})`);
-  return res.json();
+  const key = url.toString();
+  if (cache.has(key)) return cache.get(key);
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort("timeout"), REQUEST_TIMEOUT);
+  signal?.addEventListener("abort", () => controller.abort("cancelled"));
+  try {
+    const res = await fetch(url, {
+      headers: { accept: "application/json", Authorization: `Bearer ${TMDB_TOKEN}` },
+      signal: controller.signal,
+    });
+    if (!res.ok) throw new Error(`TMDB request failed (${res.status})`);
+    const data = await res.json();
+    cache.set(key, data);
+    if (cache.size > 200) cache.delete(cache.keys().next().value);
+    return data;
+  } catch (err) {
+    if (controller.signal.aborted && controller.signal.reason === "timeout") {
+      throw new Error("The movie database took too long to answer.");
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Friendly error box with a Retry button.
+function errorBox(message, onRetry) {
+  const box = el("div", "error-box");
+  box.append(el("p", "", message || "Something went wrong."));
+  if (!navigator.onLine) box.append(el("p", "muted small", "You seem to be offline. Check your connection."));
+  if (onRetry) {
+    const b = el("button", "btn btn-ghost", "↻ Try again");
+    b.type = "button";
+    b.addEventListener("click", onRetry);
+    box.append(b);
+  }
+  return box;
+}
+
+// Public link for the current page (so shares from the app point to the website).
+function publicLink() {
+  const page = location.pathname.split("/").pop() || "index.html";
+  return PUBLIC_URL + page + location.search;
+}
+
+async function shareLink(title) {
+  const url = publicLink();
+  try {
+    if (IN_APP) return window.BKMApp.share(title, url);
+    if (navigator.share) return await navigator.share({ title, url });
+    await navigator.clipboard.writeText(url);
+    toast("Link copied to clipboard");
+  } catch {}
 }
 
 function imageUrl(path, size = "w500") {
@@ -165,4 +221,109 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
   updateWatchlistCount();
+  document.querySelectorAll("form.search").forEach(setupSuggestions);
+
+  // Installable web app (not needed inside the Android app, which has its own shell).
+  if ("serviceWorker" in navigator && !IN_APP && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 });
+
+// ---------- Live search suggestions ----------
+function setupSuggestions(form) {
+  const input = form.querySelector("input");
+  const box = el("div", "suggest");
+  box.setAttribute("role", "listbox");
+  box.id = "suggest-" + Math.random().toString(36).slice(2, 8);
+  box.hidden = true;
+  form.appendChild(box);
+  input.setAttribute("role", "combobox");
+  input.setAttribute("aria-controls", box.id);
+  input.setAttribute("aria-expanded", "false");
+
+  let timer;
+  let controller;
+  let active = -1;
+  let items = [];
+
+  const close = () => {
+    box.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    active = -1;
+  };
+  const highlight = (i) => {
+    active = i;
+    items.forEach((it, j) => it.classList.toggle("active", j === i));
+    if (items[i]) items[i].scrollIntoView({ block: "nearest" });
+  };
+
+  const show = (results, query) => {
+    box.innerHTML = "";
+    items = [];
+    active = -1;
+    if (!results.length) {
+      box.appendChild(el("p", "suggest-empty", `No matches for “${query}”`));
+    }
+    results.forEach((m) => {
+      const a = el("a", "suggest-item");
+      a.href = m.media_type === "person" ? `person.html?id=${m.id}` : `moviedetails.html?movieId=${m.id}`;
+      a.setAttribute("role", "option");
+      const img = el("img");
+      img.src = imageUrl(m.poster_path || m.profile_path, "w92");
+      img.alt = "";
+      img.loading = "lazy";
+      const text = el("div", "suggest-text");
+      text.appendChild(el("strong", "", m.title || m.name));
+      const sub =
+        m.media_type === "person"
+          ? `Person · ${m.known_for_department || "Actor"}`
+          : [m.release_date?.slice(0, 4), m.vote_average ? `★ ${m.vote_average.toFixed(1)}` : null].filter(Boolean).join(" · ") || "Movie";
+      text.appendChild(el("span", "", sub));
+      a.append(img, text);
+      box.appendChild(a);
+      items.push(a);
+    });
+    const all = el("button", "suggest-all", `See all results for “${query}” →`);
+    all.type = "submit";
+    box.appendChild(all);
+    box.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  };
+
+  input.addEventListener("input", () => {
+    clearTimeout(timer);
+    const q = input.value.trim();
+    if (q.length < 2) return close();
+    timer = setTimeout(async () => {
+      controller?.abort();
+      controller = new AbortController();
+      try {
+        const data = await tmdb("/search/multi", { query: q, include_adult: false }, { signal: controller.signal });
+        if (input.value.trim() !== q) return;
+        const results = (data.results || [])
+          .filter((r) => r.media_type === "movie" || (r.media_type === "person" && r.profile_path))
+          .slice(0, 7);
+        show(results, q);
+      } catch {}
+    }, 250);
+  });
+
+  input.addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      highlight(Math.min(active + 1, items.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      highlight(Math.max(active - 1, -1));
+    } else if (e.key === "Enter" && items[active]) {
+      e.preventDefault();
+      location.href = items[active].href;
+    } else if (e.key === "Escape") {
+      close();
+    }
+  });
+  input.addEventListener("focus", () => box.childElementCount && input.value.trim().length >= 2 && (box.hidden = false));
+  document.addEventListener("click", (e) => !form.contains(e.target) && close());
+  form.addEventListener("submit", close);
+}

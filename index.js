@@ -172,7 +172,8 @@ async function render() {
     console.error(err);
     if (id !== renderId) return;
     main.innerHTML = "";
-    statusEl.textContent = "Couldn't load movies. Check your connection and try again.";
+    statusEl.textContent = "";
+    statusEl.appendChild(errorBox(`Couldn't load movies. ${err.message || ""}`, render));
   }
 }
 
