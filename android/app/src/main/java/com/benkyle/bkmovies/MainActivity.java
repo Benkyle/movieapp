@@ -97,7 +97,7 @@ public class MainActivity extends Activity {
                 fullscreenCallback = callback;
                 root.addView(view, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
                 web.setVisibility(View.GONE);
-                setImmersive(true);
+                setFullscreenMode(true);
             }
 
             @Override
@@ -150,10 +150,10 @@ public class MainActivity extends Activity {
         if (fullscreenCallback != null) fullscreenCallback.onCustomViewHidden();
         fullscreenCallback = null;
         web.setVisibility(View.VISIBLE);
-        setImmersive(false);
+        setFullscreenMode(false);
     }
 
-    private void setImmersive(boolean on) {
+    private void setFullscreenMode(boolean on) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             WindowInsetsController c = getWindow().getInsetsController();
             if (c == null) return;

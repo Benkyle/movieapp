@@ -38,6 +38,10 @@ android {
             signingConfig signingConfigs.debug
         }
     }
+    // Skip the slow lint check on release builds (it downloads extra tools).
+    lint {
+        checkReleaseBuilds false
+    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
